@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snack-Tastic Station</title>
+<meta name="claude:search" content="Website for a fast food shop in Bopal, Ahmedabad. Visitors browse a menu of burgers, pav bhaji, sandwiches, pizza, frankies and shakes, check whether the shop is open now, and find the address, phone number and evening opening hours. Bright mustard yellow and tomato red with an illustrated burger, fries and drink hero, like a street food stall poster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--y:#ffc21a;--r:#e63312;--br:#2b0d07;
+--bg:light-dark(#fff8e6,#1c0c08);--card:light-dark(#fff,#2b140d);--ink:light-dark(#2b0d07,#fff1dc);
+--mute:light-dark(#6e4a3c,#d6b8a5);--line:light-dark(#f0dcb0,#4a271b);--rk:light-dark(#c8280b,#ff7a59)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--br);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Lilita One",Impact,sans-serif;font-size:22px;color:var(--y);flex:none}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+.links a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:30px}
+.links a:hover{background:rgba(255,255,255,.12)}
+.links a.call{background:var(--r)}
+@media(max-width:620px){.logo span{display:none}.links{margin-left:0}}
+/* hero */
+.hero{background:var(--y);color:var(--br);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(44px,7.4vw,84px);color:var(--br)}
+.hero h1 em{font-style:normal;display:block;font-size:.5em;color:var(--br);margin-bottom:8px;font-family:"Nunito Sans",sans-serif;font-weight:800;line-height:1.2}
+.hero p{font-size:18px;max-width:40ch;margin:16px 0 0}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--br);color:#fff;border-radius:40px;padding:8px 16px 8px 12px;font-weight:800;font-size:15px;margin-top:22px}
+.dot{width:12px;height:12px;border-radius:50%;background:#9a9a9a;flex:none}
+.status.open .dot{background:#46d160;box-shadow:0 0 0 4px rgba(70,209,96,.3)}
+.status.shut .dot{background:var(--r)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:40px;font:800 16px "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;border:2.5px solid var(--br);background:transparent;color:var(--br)}
+.btn.solid{background:var(--r);border-color:var(--r);color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.hero svg{width:100%;height:auto;display:block}
+.stripe{background:var(--r);color:#fff;overflow:hidden;white-space:nowrap;font-family:"Lilita One",Impact,sans-serif;font-size:20px;padding:10px 0}
+.stripe div{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.stripe div{animation:none;padding-left:16px}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:440px;margin:0 auto}}
+/* menu */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+h2{font-size:clamp(36px,5vw,52px)}
+.head p{margin:6px 0 0;color:var(--mute);max-width:52ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;flex:1 1 420px}
+.tabs button{flex:none;min-height:44px;padding:8px 18px;border-radius:40px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--br);border-color:var(--br);color:var(--y)}
+:root[data-theme=dark] .tabs button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--br)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--br)}}
+.search{flex:0 1 260px}
+.search input{width:100%;min-height:44px;font:16px "Nunito Sans",sans-serif;padding:10px 16px;border-radius:40px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.item svg{width:56px;height:56px}
+.item h3{font-size:19px;font-family:"Nunito Sans",sans-serif;font-weight:800;line-height:1.25}
+.item p{margin:2px 0 0;color:var(--mute);font-size:14px;line-height:1.4}
+.item b{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:22px;color:var(--rk);white-space:nowrap}
+.veg{display:inline-block;width:13px;height:13px;border:1.5px solid #1a8f3a;border-radius:2px;position:relative;margin-right:6px;vertical-align:-1px}
+.veg::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:#1a8f3a}
+.hot{font-size:12px;font-weight:800;background:var(--r);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;font-family:"Nunito Sans",sans-serif}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px}
+.sample{font-size:13px;color:var(--mute);margin:16px 0 0}
+/* hours */
+.hours{background:var(--br);color:#fff}
+.hours .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hours h2{color:var(--y)}
+.big{font-family:"Lilita One",Impact,sans-serif;font-size:clamp(56px,9vw,104px);line-height:1;color:#fff;margin:14px 0 6px}
+.big small{font-size:.38em;color:var(--y)}
+.hours p{margin:0;color:#f1d9c9}
+.week{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr) 96px;gap:12px;align-items:center;font-weight:700}
+.bar{height:30px;border-radius:8px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:70.8%;width:20.8%;background:var(--y);border-radius:6px}
+.day.off .bar i{display:none}
+.day.off span:last-child{color:#c9a99a}
+.day.today{color:var(--y)}
+.day.today .bar{outline:2px solid var(--y)}
+.day span:last-child{text-align:right;font-size:14px}
+.axis{display:grid;grid-template-columns:110px minmax(0,1fr) 96px;gap:12px;font-size:13px;color:#c9a99a}
+.axis div{display:flex;justify-content:space-between}
+@media(max-width:760px){.hours .wrap{grid-template-columns:1fr}.day,.axis{grid-template-columns:70px minmax(0,1fr) 80px}}
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.cards{display:grid;gap:14px;align-content:start}
+.c{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 22px}
+.c h3{font-size:22px;margin-bottom:6px}
+.c address{font-style:normal;font-size:18px;line-height:1.45}
+.c .v{font-size:22px;font-weight:800;overflow-wrap:anywhere;text-decoration:none}
+.c .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.c .btn{min-height:44px;padding:8px 18px;font-size:15px;border-color:var(--ink);color:var(--ink)}
+.c .btn.solid{border-color:var(--r);color:#fff}
+.note{font-size:14px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
+.map{border-radius:18px;overflow:hidden;background:var(--y);min-height:320px;position:relative}
+.map svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+footer{background:var(--br);color:#f1d9c9;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+footer strong{color:var(--y);font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:20px}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}.map{min-height:260px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Snack-Tastic Station home">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffc21a"/><path d="M8 19a12 9 0 0 1 24 0z" fill="#e8962e"/><rect x="7" y="20" width="26" height="4" rx="2" fill="#5a2a14"/><rect x="8" y="25" width="24" height="5" rx="2.5" fill="#e8962e"/></svg>
+   <span>Snack-Tastic Station</span>
+  </a>
+  <div class="links"><a href="#menu">Menu</a><a href="#hours">Hours</a><a href="#visit">Visit</a><a class="call" href="tel:+918320350360">Call</a></div>
+ </div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1><em>Bopal's evening snack stop</em>Snack-Tastic Station</h1>
+   <p>Hot burgers, buttery pav bhaji, loaded fries and cold shakes — made fresh every evening at Krishna Complex.</p>
+   <div class="status" id="status"><span class="dot"></span><span id="statustxt">Open 5 pm – 10 pm, Mon–Sat</span></div>
+   <div class="cta">
+    <a class="btn solid" href="#menu">See the menu</a>
+    <a class="btn" href="tel:+918320350360">Call 83203 50360</a>
+   </div>
+  </div>
+  <svg viewBox="0 0 520 400" role="img" aria-label="Illustration of a burger, a box of fries and a milkshake on a counter">
+   <defs>
+    <linearGradient id="bun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a83c"/><stop offset="1" stop-color="#d9782a"/></linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1e3cf"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4a26"/><stop offset="1" stop-color="#c9260b"/></linearGradient>
+   </defs>
+   <circle cx="270" cy="190" r="170" fill="#ffd65a"/>
+   <circle cx="270" cy="190" r="125" fill="#ffe08a"/>
+   <rect x="0" y="330" width="520" height="70" fill="#2b0d07"/>
+   <rect x="0" y="330" width="520" height="8" fill="#5a2a14"/>
+   <!-- shake -->
+   <ellipse cx="420" cy="334" rx="50" ry="7" fill="#000" opacity=".25"/>
+   <rect x="438" y="70" width="11" height="120" rx="5" fill="#e63312" transform="rotate(12 443 130)"/>
+   <path d="M378 150h84l-12 180h-60z" fill="url(#cup)"/>
+   <path d="M378 150h84l-3 40h-78z" fill="#f2b8c6"/>
+   <path d="M372 138a48 26 0 0 1 96 0v14h-96z" fill="#fff4f6"/>
+   <circle cx="420" cy="112" r="11" fill="#c81d3a"/><path d="M420 101q6-14 14-12" stroke="#2f7a2f" stroke-width="3" fill="none"/>
+   <rect x="392" y="230" width="56" height="34" rx="6" fill="#e63312"/><text x="420" y="253" fill="#fff" font-family="Lilita One,Impact,sans-serif" font-size="18" text-anchor="middle">STS</text>
+   <!-- fries -->
+   <ellipse cx="90" cy="334" rx="62" ry="8" fill="#000" opacity=".25"/>
+   <g fill="#ffd23f" stroke="#e3a21a" stroke-width="2">
+    <rect x="52" y="120" width="14" height="110" rx="3" transform="rotate(-10 59 175)"/>
+    <rect x="70" y="100" width="14" height="120" rx="3" transform="rotate(-4 77 160)"/>
+    <rect x="88" y="96" width="14" height="124" rx="3"/>
+    <rect x="106" y="104" width="14" height="118" rx="3" transform="rotate(5 113 163)"/>
+    <rect x="122" y="118" width="14" height="110" rx="3" transform="rotate(11 129 173)"/>
+   </g>
+   <path d="M36 178h112l-14 152H50z" fill="url(#box)"/>
+   <path d="M36 178q56 34 112 0" fill="#ff6a45"/>
+   <path d="M64 238a28 28 0 1 0 56 0" fill="none" stroke="#ffc21a" stroke-width="8" stroke-linecap="round"/>
+   <!-- burger -->
+   <ellipse cx="262" cy="336" rx="118" ry="12" fill="#000" opacity=".28"/>
+   <path d="M150 292h224a10 10 0 0 1 0 20q-6 22-40 22H190q-34 0-40-22a10 10 0 0 1 0-20z" fill="url(#bun)"/>
+   <path d="M152 270h220a14 14 0 0 1 0 28H152a14 14 0 0 1 0-28z" fill="#5a2a14"/>
+   <path d="M156 272h212" stroke="#7a3d20" stroke-width="4" stroke-linecap="round"/>
+   <path d="M140 264l20 18 18-14 20 18 20-16 20 18 20-16 20 18 20-16 20 18 20-16 22 18 20-14 8-8z" fill="#ffc21a"/>
+   <path d="M138 252q20 22 42 6t42 8 42-6 42 8 42-6 40 4 14-10v14H138z" fill="#5cb85c"/>
+   <ellipse cx="200" cy="248" rx="30" ry="9" fill="#e63312"/><ellipse cx="262" cy="250" rx="30" ry="9" fill="#e63312"/><ellipse cx="324" cy="248" rx="30" ry="9" fill="#e63312"/>
+   <path d="M150 246q-6-108 112-108t112 108z" fill="url(#bun)"/>
+   <path d="M176 196q20-44 76-50" stroke="#ffd08a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
+   <g fill="#fff3d6"><ellipse cx="220" cy="170" rx="5" ry="3" transform="rotate(-20 220 170)"/><ellipse cx="262" cy="158" rx="5" ry="3"/><ellipse cx="300" cy="172" rx="5" ry="3" transform="rotate(20 300 172)"/><ellipse cx="240" cy="200" rx="5" ry="3" transform="rotate(10 240 200)"/><ellipse cx="290" cy="204" rx="5" ry="3" transform="rotate(-15 290 204)"/><ellipse cx="330" cy="206" rx="5" ry="3" transform="rotate(25 330 206)"/><ellipse cx="200" cy="208" rx="5" ry="3"/></g>
+   <!-- steam -->
+   <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M232 118q-10-16 0-30t0-30"/><path d="M270 110q-10-16 0-30t0-30"/><path d="M308 118q-10-16 0-30t0-30"/></g>
+  </svg>
+ </div>
+</header>
+
+<div class="stripe" aria-hidden="true"><div>Burgers ★ Pav bhaji ★ Vada pav ★ Grilled sandwiches ★ Pizza ★ Frankies ★ Loaded fries ★ Maggi ★ Cold coffee ★ Thick shakes ★ Open 5 pm – 10 pm, Mon–Sat ★</div></div>
+
+<main>
+<section class="band" id="menu">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>The menu</h2><p>Everything is made to order. Tell us if you'd like it Jain, extra spicy or with extra cheese.</p></div>
+  </div>
+  <div class="tools">
+   <div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
+   <label class="search"><span style="position:absolute;left:-9999px">Search the menu</span><input id="q" type="search" placeholder="Search — e.g. paneer" autocomplete="off"></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="sample"><span class="veg"></span>All items are vegetarian. Dishes and prices shown are samples — send your real menu to update them.</p>
+ </div>
+</section>
+
+<section class="hours band" id="hours">
+ <div class="wrap">
+  <div>
+   <h2>Evenings, six days a week</h2>
+   <div class="big">5<small>pm</small> – 10<small>pm</small></div>
+   <p>Monday to Saturday. Closed on Sundays.</p>
+   <p id="next" style="margin-top:10px;color:var(--y);font-weight:800"></p>
+  </div>
+  <div class="week" id="week" aria-label="Weekly opening hours"></div>
+ </div>
+</section>
+
+<section class="visit band" id="visit">
+ <div class="wrap">
+  <div class="cards">
+   <h2>Come hungry</h2>
+   <div class="c">
+    <h3>Address</h3>
+    <address>4 Krishna Complex,<br>Nr. Arohi Villa,<br>Bopal, Ahmedabad 380058</address>
+    <div class="row">
+     <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=4+Krishna+Complex+Nr+Arohi+Villa+Bopal+Ahmedabad+380058" target="_blank" rel="noopener">Get directions</a>
+     <button class="btn" type="button" data-copy="4 Krishna Complex, Nr. Arohi Villa, Bopal, Ahmedabad 380058">Copy address</button>
+    </div>
+   </div>
+   <div class="c">
+    <h3>Call to order or ask</h3>
+    <a class="v" href="tel:+918320350360">+91 83203 50360</a>
+    <div class="row"><button class="btn" type="button" data-copy="+91 8320350360">Copy number</button></div>
+   </div>
+   <div class="c">
+    <h3>Email</h3>
+    <a class="v" href="mailto:sushrutpatch@gmail.com">sushrutpatch@gmail.com</a>
+    <div class="row"><button class="btn" type="button" data-copy="sushrutpatch@gmail.com">Copy email</button></div>
+    <p class="note" id="copied" aria-live="polite"></p>
+   </div>
+  </div>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=4+Krishna+Complex+Nr+Arohi+Villa+Bopal+Ahmedabad+380058" target="_blank" rel="noopener" aria-label="Open the shop's location in Google Maps">
+   <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="400" fill="#ffc21a"/>
+    <g fill="#ffd65a"><rect x="20" y="20" width="150" height="120" rx="14"/><rect x="230" y="20" width="150" height="120" rx="14"/><rect x="20" y="260" width="150" height="120" rx="14"/><rect x="230" y="260" width="150" height="120" rx="14"/></g>
+    <g fill="none" stroke="#2b0d07" stroke-opacity=".15" stroke-width="40"><path d="M200 0v400M0 200h400"/></g>
+    <ellipse cx="200" cy="232" rx="34" ry="9" fill="#000" opacity=".2"/>
+    <path d="M200 230c-30-40-46-62-46-86a46 46 0 0 1 92 0c0 24-16 46-46 86z" fill="#e63312"/>
+    <circle cx="200" cy="144" r="18" fill="#fff"/>
+    <rect x="90" y="292" width="220" height="56" rx="28" fill="#2b0d07"/>
+    <text x="200" y="327" fill="#fff" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="18" text-anchor="middle">Open in Google Maps ↗</text>
+   </svg>
+  </a>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+ <div class="wrap">
+  <div><strong>Snack-Tastic Station</strong><br>4 Krishna Complex, Nr. Arohi Villa, Bopal, Ahmedabad 380058</div>
+  <div>Mon–Sat, 5 pm – 10 pm · +91 83203 50360<br>© <span id="yr"></span> Snack-Tastic Station</div>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ICON={
+ burger:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#ffe08a"/><path d="M12 26a16 12 0 0 1 32 0z" fill="#e8962e"/><rect x="11" y="27" width="34" height="4" rx="2" fill="#5cb85c"/><rect x="11" y="31" width="34" height="5" rx="2.5" fill="#5a2a14"/><rect x="12" y="37" width="32" height="6" rx="3" fill="#e8962e"/></svg>',
+ bhaji:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#ffe08a"/><ellipse cx="28" cy="34" rx="20" ry="8" fill="#fff"/><ellipse cx="22" cy="32" rx="10" ry="5" fill="#d9531e"/><rect x="30" y="22" width="14" height="10" rx="4" fill="#f0b25a"/><rect x="33" y="18" width="12" height="9" rx="4" fill="#f6c26c"/></svg>',
+ sandwich:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#ffe08a"/><path d="M12 40L28 14l16 26z" fill="#f6d08a"/><path d="M14 37h28" stroke="#5cb85c" stroke-width="3"/><path d="M15 34h26" stroke="#e63312" stroke-width="2"/><path d="M12 40L28 14l16 26z" fill="none" stroke="#c98a3a" stroke-width="2"/></svg>',
+ pizza:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#ffe08a"/><path d="M28 46L12 16q16-8 32 0z" fill="#ffc94a"/><path d="M12 16q16-8 32 0l-2 4q-14-7-28 0z" fill="#d9782a"/><circle cx="24" cy="24" r="3" fill="#e63312"/><circle cx="32" cy="30" r="3" fill="#e63312"/><circle cx="27" cy="36" r="2.5" fill="#5cb85c"/></svg>',
+ frankie:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#ffe08a"/><rect x="18" y="12" width="18" height="34" rx="9" fill="#f6d9a6" transform="rotate(20 27 29)"/><rect x="21" y="36" width="16" height="12" rx="3" fill="#e63312" transform="rotate(20 29 42)"/><circle cx="22" cy="17" r="5" fill="#d9531e"/></svg>',
+ fries:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#ffe08a"/><g fill="#ffd23f" stroke="#e3a21a"><rect x="18" y="10" width="5" height="22"/><rect x="25" y="8" width="5" height="24"/><rect x="32" y="10" width="5" height="22"/></g><path d="M15 26h26l-4 20H19z" fill="#e63312"/></svg>',
+ drink:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#ffe08a"/><rect x="30" y="6" width="4" height="20" rx="2" fill="#e63312" transform="rotate(12 32 16)"/><path d="M17 18h22l-3 28H20z" fill="#fff"/><path d="M17 18h22l-1 8H18z" fill="#c98a5a"/></svg>'
+};
+const MENU=[
+ ['Burgers','burger','Aloo tikki burger','Crispy potato patty, onion, tomato, mint mayo',79],
+ ['Burgers','burger','Veg cheese burger','Mixed veg patty, cheese slice, house sauce',109,1],
+ ['Burgers','burger','Paneer tandoori burger','Grilled paneer, tandoori mayo, lettuce',139],
+ ['Burgers','burger','Double decker burger','Two patties, double cheese, jalapeños',159],
+ ['Street classics','bhaji','Pav bhaji','Buttery bhaji with two toasted pav',119,1],
+ ['Street classics','bhaji','Cheese pav bhaji','Loaded with grated cheese',149],
+ ['Street classics','bhaji','Vada pav','Spicy batata vada, dry garlic chutney',35],
+ ['Street classics','bhaji','Dabeli','Kutchi masala, pomegranate, sev',40],
+ ['Street classics','bhaji','Masala maggi','Veggies, house masala',69],
+ ['Sandwiches','sandwich','Veg grilled sandwich','Cucumber, tomato, potato, green chutney',89],
+ ['Sandwiches','sandwich','Cheese chilli toast','Cheese, green chilli, capsicum',99],
+ ['Sandwiches','sandwich','Club sandwich','Three layers, coleslaw, cheese',149,1],
+ ['Sandwiches','sandwich','Paneer tikka sandwich','Tikka paneer, onion, mint mayo',139],
+ ['Pizza','pizza','Margherita pizza','7-inch, tomato sauce, mozzarella',149],
+ ['Pizza','pizza','Farmhouse pizza','Onion, capsicum, tomato, mushroom',189],
+ ['Pizza','pizza','Paneer makhani pizza','Makhani sauce, paneer, onion',219],
+ ['Frankies & wraps','frankie','Aloo frankie','Masala potato, onion, chutneys',69],
+ ['Frankies & wraps','frankie','Paneer frankie','Paneer tikka, cheese, mint mayo',109],
+ ['Frankies & wraps','frankie','Schezwan noodle frankie','Spicy noodles rolled in a roti',99],
+ ['Fries & sides','fries','Salted fries','Classic, crisp and golden',79],
+ ['Fries & sides','fries','Peri peri fries','Tossed in peri peri masala',99,1],
+ ['Fries & sides','fries','Cheesy loaded fries','Cheese sauce, jalapeños, herbs',139],
+ ['Fries & sides','fries','Cheese garlic bread','Four pieces, herb butter',99],
+ ['Shakes & drinks','drink','Cold coffee','Thick, with a scoop of ice cream',99,1],
+ ['Shakes & drinks','drink','Oreo shake','Blended Oreo and vanilla ice cream',129],
+ ['Shakes & drinks','drink','Mango shake','Seasonal',109],
+ ['Shakes & drinks','drink','Masala chaas','Chilled buttermilk, jeera, mint',39],
+ ['Shakes & drinks','drink','Fresh lime soda','Sweet, salted or mixed',59]
+];
+const CATS=['All',...new Set(MENU.map(m=>m[0]))];
+let cat='All';
+const tabs=$('tabs');
+tabs.innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;for(const t of tabs.children)t.setAttribute('aria-pressed',t===b);draw()});
+$('q').addEventListener('input',draw);
+function draw(){
+ const q=$('q').value.trim().toLowerCase();
+ const list=MENU.filter(m=>(cat==='All'||m[0]===cat)&&(!q||(m[2]+' '+m[3]+' '+m[0]).toLowerCase().includes(q)));
+ $('grid').innerHTML=list.length?list.map(m=>`<article class="item">${ICON[m[1]]}<div><h3><span class="veg" title="Vegetarian"></span>${m[2]}${m[5]?'<span class="hot">Popular</span>':''}</h3><p>${m[3]}</p></div><b>₹${m[4]}</b></article>`).join(''):'<p class="empty">Nothing matches that — try another word, or call us and ask.</p>';
+}
+draw();
+
+/* hours: Mon–Sat 17:00–22:00, India time */
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const OPEN=17,CLOSE=22;
+function ist(){const n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);return{d:n.getDay(),h:n.getHours()+n.getMinutes()/60}}
+function status(){
+ const {d,h}=ist(),openDay=d!==0,isOpen=openDay&&h>=OPEN&&h<CLOSE;
+ const s=$('status');s.className='status '+(isOpen?'open':'shut');
+ let txt,next;
+ if(isOpen){const m=Math.round((CLOSE-h)*60);txt=m<=60?`Open now · closing in ${m} min`:'Open now · until 10 pm';next='We’re open right now — come on over.'}
+ else if(openDay&&h<OPEN){txt='Closed now · opens today at 5 pm';next='Next opening: today at 5 pm.'}
+ else{const nd=d===6?1:(d+1)%7||1;const label=nd===(d+1)%7?'tomorrow':DAYS[nd];txt=`Closed now · opens ${label} at 5 pm`;next=`Next opening: ${label} at 5 pm.`}
+ $('statustxt').textContent=txt;$('next').textContent=next;
+ const order=[1,2,3,4,5,6,0];
+ $('week').innerHTML=order.map(i=>`<div class="day${i===0?' off':''}${i===d?' today':''}"><span>${DAYS[i].slice(0,3)}${i===d?' · today':''}</span><div class="bar"><i></i></div><span>${i===0?'Closed':'5 – 10 pm'}</span></div>`).join('')+'<div class="axis"><span></span><div><span>12 am</span><span>12 pm</span><span>12 am</span></div><span></span></div>';
+}
+status();
+setInterval(status,60000);
+
+/* copy buttons */
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-copy]');if(!b)return;
+ try{await navigator.clipboard.writeText(b.dataset.copy);$('copied').textContent='Copied: '+b.dataset.copy}catch(err){$('copied').textContent='Copy was blocked — select the text and copy it by hand.'}
+});
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
